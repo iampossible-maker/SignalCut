@@ -8,3 +8,4 @@ It cut costs in half.
 00:01:24,500 --> 00:01:27,300
 But only on one route.`
 test('Keep the exact words, start at zero and flag a caveat outside the cut',()=>{assert.ok(parse,'Need SRT parser');const c=cut(parse(raw),0,0);assert.equal(c.srt,'1\n00:00:00,000 --> 00:00:02,120\nIt cut costs in half.\n');assert.deepEqual(c.flags.map(x=>x.index),[1])})
+test('Catch the qualifier even if a guest pauses to say Yeah first',()=>{const cues=parse(raw.replace('But only','Yeah.').replace('Yeah. on one route.', 'Yeah.')+'\n\n3\n00:01:27,450 --> 00:01:29,000\nOnly on our pilot route.');assert.deepEqual(cut(cues,0,0).flags.map(x=>x.index),[2]);assert.equal(parse(cut(cues,0,2).srt)[2].start,5550)})
