@@ -1,0 +1,292 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f7f6f0;
+  color: #132f2a;
+  font:
+    16px/1.45 "Helvetica Neue",
+    Arial,
+    sans-serif;
+}
+header,
+.meta,
+.tools,
+.actions,
+.pair,
+.strip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+header {
+  background: #102e28;
+  color: #fff;
+  padding: 15px 5vw;
+}
+header strong {
+  font-size: 22px;
+  letter-spacing: -0.8px;
+}
+i {
+  color: #c5f284;
+  font-style: normal;
+}
+header span {
+  color: #b7c8bf;
+}
+header small {
+  margin-left: auto;
+  color: #c5f284;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  max-width: 100%;
+  min-width: 0;
+  border: 1px solid #c4cdc6;
+  background: #fff;
+  color: inherit;
+  padding: 10px 14px;
+  border-radius: 7px;
+}
+button {
+  cursor: pointer;
+  color: #153d32;
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 44px;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+button:hover:not(:disabled) {
+  background: #d4f1ac;
+  color: #143a2e;
+}
+button[aria-pressed="true"],
+.primary {
+  background: #133f35;
+  color: white;
+  border-color: #133f35;
+}
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: 32px;
+  max-width: 1440px;
+  margin: 32px auto;
+  padding: 0 5vw;
+}
+section,
+aside {
+  min-width: 0;
+}
+aside {
+  background: white;
+  border: 1px solid #d6dcd4;
+  border-radius: 13px;
+  padding: 24px;
+  align-self: start;
+}
+.meta,
+small {
+  font:
+    12px/1.6 Menlo,
+    monospace;
+  color: #52675f;
+}
+.meta {
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 600;
+  justify-content: space-between;
+}
+.meta span {
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: 400;
+}
+.tools {
+  margin-bottom: 22px;
+}
+.tools input {
+  width: 30%;
+  font-size: 14px;
+}
+select {
+  flex: 1;
+  font-weight: 600;
+  font-size: 18px;
+}
+.lines {
+  margin-top: 12px;
+  max-height: calc(100vh - 225px);
+  overflow: auto;
+  border-block: 1px solid #c8d0c8;
+}
+.row {
+  display: grid;
+  grid-template-columns: 78px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 13px 10px;
+  border-bottom: 1px solid #d5dad2;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+.chosen {
+  background: #deeddf;
+}
+.omitted,
+.flag {
+  background: #ffebc6;
+  color: #713600;
+}
+.pair {
+  gap: 4px;
+}
+.pair button {
+  padding: 7px;
+  width: 44px;
+}
+.strip {
+  gap: 3px;
+  margin: 15px 0 6px;
+}
+.strip b {
+  height: 9px;
+  background: #e1e7e1;
+  flex: 1;
+}
+.strip .on {
+  background: #268561;
+}
+blockquote {
+  font:
+    25px/1.33 Georgia,
+    serif;
+  margin: 24px 0;
+  overflow-wrap: anywhere;
+  max-height: 235px;
+  overflow: auto;
+}
+.flag,
+.clear {
+  padding: 16px;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.clear {
+  background: #e1f1e5;
+}
+.flag p {
+  margin: 6px 0 12px;
+}
+.flag button {
+  border-color: #b57d36;
+  background: transparent;
+  color: inherit;
+}
+article + article {
+  border-top: 1px solid;
+  margin-top: 12px;
+  padding-top: 12px;
+}
+.hint,
+details,
+dialog p {
+  font-size: 14px;
+  color: #52675f;
+}
+.actions {
+  justify-content: space-between;
+  margin: 18px 0;
+}
+.primary {
+  flex: 1;
+}
+summary {
+  cursor: pointer;
+}
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+dialog {
+  border: 0;
+  border-radius: 14px;
+  width: min(520px, 95vw);
+  padding: 28px;
+  color: inherit;
+}
+dialog::backdrop {
+  background: #112a24aa;
+}
+dialog input,
+textarea {
+  width: 100%;
+  margin-bottom: 10px;
+}
+textarea {
+  height: 180px;
+  font:
+    14px Menlo,
+    monospace;
+}
+[role="alert"] {
+  color: #a12813;
+  padding: 8px;
+  background: #ffe6df;
+}
+@media (max-width: 900px) {
+  main {
+    display: block;
+    margin: 16px auto;
+  }
+  aside {
+    margin-top: 18px;
+  }
+  .lines {
+    max-height: 42vh;
+  }
+  header span,
+  section .meta span {
+    display: none;
+  }
+  header {
+    flex-wrap: wrap;
+  }
+  header small {
+    font-size: 10px;
+  }
+  .row {
+    grid-template-columns: 1fr auto;
+    gap: 4px;
+    font-size: 15px;
+  }
+  .row small {
+    grid-column: 1/-1;
+  }
+  .row br {
+    display: none;
+  }
+  .row small {
+    word-spacing: 5px;
+  }
+  .row small::first-letter {
+    letter-spacing: 1px;
+  }
+  .tools {
+    flex-wrap: wrap;
+  }
+  .tools input,
+  select {
+    width: 100%;
+    flex: auto;
+  }
+}
